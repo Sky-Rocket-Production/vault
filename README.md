@@ -20,7 +20,7 @@ Any blockchain is accepted. `evm`, `solana`, `stellar` and `ton` have a dedicate
 
 | File | Holds |
 | --- | --- |
-| `data/public-addresses.json` | One receiving address per chain, for example `{"evm": "0x...", "solana": "..."}` |
+| `data/public-addresses.json` | One receiving address per chain, for example `{"evm": "0x...", "solana": "..."}`; starts empty and is filled by the wallets workflow |
 | `data/ledger.jsonl` | One public USD entry per line: `id`, `date`, `type` (`cost` or `revenue`), `amount_cents`, `currency` (`USD`), `description`, `tx_url` |
 
 Both files are public. Private keys, seed phrases and API keys never belong here; the validator rejects secret-like values.
