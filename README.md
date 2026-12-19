@@ -16,6 +16,10 @@ Any blockchain is accepted. `evm`, `solana`, `stellar` and `ton` have a dedicate
 
 `assets/chart.svg` is generated from `data/ledger.jsonl` by `python3 scripts/vault.py chart`; it is never edited by hand.
 
+## Recording on-chain revenue
+
+`.github/workflows/ledger.yml` runs daily and on demand: it reads the `evm` address, lists incoming transfers with Etherscan V2, prices them in USD with CoinGecko, appends new `revenue` lines to `data/ledger.jsonl` and opens a pull request. Merging is the approval; `chart.yml` then refreshes the chart. Re-running skips transfers already in the ledger. It needs the `ETHERSCAN_API_KEY` and `COINGECKO_API_KEY` secrets and never writes either to disk.
+
 ## Data
 
 | File | Holds |
